@@ -51,6 +51,9 @@ export const PassengerApp: React.FC = () => {
     milesSmilesNumber,
     addBlock,
     setNotification,
+    showCompareModel,
+    failsafeAIResults,
+    delayAlertActive,
   } = useSimStore();
 
   const [cardInput, setCardInput] = useState('');
@@ -301,6 +304,132 @@ export const PassengerApp: React.FC = () => {
             </div>
           </div>
 
+          {/* Failsafe AI Panel */}
+          <AnimatePresence>
+            {failsafeAIResults && (
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                className="mx-3 mt-3 overflow-hidden rounded-2xl border-2 border-blue-500 bg-white shadow-md"
+              >
+                {/* High tech blue header */}
+                <div className="px-4 py-3 flex items-center gap-2.5 bg-gradient-to-r from-blue-500 to-blue-700">
+                  <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+                    <Cpu className="w-5 h-5 text-white animate-pulse" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-white font-black text-[11px] tracking-wide">🔍 OTONOM KİMLİK EŞLEŞTİRME</div>
+                    <div className="text-blue-100 text-[8px] font-semibold">FAILSAFE AI: PHYSICAL BAGGAGE MATCHING</div>
+                  </div>
+                  <div>
+                    <span className="text-[8px] font-black bg-white/20 text-white px-2 py-0.5 rounded-full animate-pulse">AKTİF</span>
+                  </div>
+                </div>
+
+                <div className="p-4 flex flex-col gap-3 relative">
+                  <div className="text-[9px] font-semibold text-gray-500 leading-normal">
+                    Barkod yırtılması nedeniyle lazer okuyucu başarısız oldu. Yolcu bagaj fiziksel özellikleri (Renk, Ağırlık, Hacim) veritabanıyla eşleştiriliyor.
+                  </div>
+
+                  {/* Step lists with matches */}
+                  <div className="flex flex-col gap-2">
+                    {[
+                      { 
+                        label: 'Renk Analizi', 
+                        value: failsafeAIResults.matchedDetails.colorMatch, 
+                        active: failsafeAIResults.matchedDetails.colorMatch !== 'Aranıyor...' 
+                      },
+                      { 
+                        label: 'Kantar Ağırlık Analizi', 
+                        value: failsafeAIResults.matchedDetails.weightMatch, 
+                        active: failsafeAIResults.matchedDetails.weightMatch !== 'Aranıyor...' 
+                      },
+                      { 
+                        label: '3D Geometri Analizi', 
+                        value: failsafeAIResults.matchedDetails.shapeMatch, 
+                        active: failsafeAIResults.matchedDetails.shapeMatch !== 'Aranıyor...' 
+                      },
+                    ].map((step, sIdx) => (
+                      <div key={sIdx} className={`rounded-xl p-2.5 flex items-center justify-between border ${step.active ? 'bg-green-50 border-green-200' : 'bg-gray-50 border-gray-100'}`}>
+                        <div>
+                          <div className="text-[8px] text-gray-400 font-bold uppercase">{step.label}</div>
+                          <div className="text-[10px] font-black text-gray-800 mt-0.5">{step.value}</div>
+                        </div>
+                        <div className="shrink-0">
+                          {step.active ? (
+                            <div className="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center text-white text-[9px] font-black">✓</div>
+                          ) : (
+                            <div className="w-4 h-4 rounded-full border border-blue-500 border-t-transparent animate-spin" />
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Confidence score & Match info */}
+                  <div className="bg-blue-50 rounded-xl p-3 flex items-center justify-between border border-blue-200">
+                    <div>
+                      <div className="text-[8px] text-blue-800 font-bold">EŞLEŞEN YOLCU</div>
+                      <div className="text-[11px] font-black text-blue-950 mt-0.5">
+                        {failsafeAIResults.matchName || 'Yapay Zeka Arıyor...'}
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-[8px] text-blue-800 font-bold">GÜVEN SKORU</div>
+                      <div className="text-[13px] font-black text-blue-950 mt-0.5 animate-pulse">
+                        {failsafeAIResults.confidence > 0 ? `%${failsafeAIResults.confidence}` : 'Hesaplanıyor...'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Delay / VIP Fast Track Panel */}
+          <AnimatePresence>
+            {delayAlertActive && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                className="mx-3 mt-3 overflow-hidden rounded-2xl border-2 border-yellow-600 bg-white shadow-md"
+              >
+                <div className="px-4 py-3 flex items-center gap-2.5 bg-gradient-to-r from-yellow-600 to-yellow-700">
+                  <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+                    <Clock className="w-5 h-5 text-white animate-pulse" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-white font-black text-[11px] tracking-wide">⚡ KRİTİK ROTASYON AKTİF</div>
+                    <div className="text-yellow-100 text-[8px] font-semibold">VIP BAGGAGE FAST TRACK SYSTEM</div>
+                  </div>
+                  <div>
+                    <span className="text-[8px] font-black bg-white/20 text-white px-2 py-0.5 rounded-full">ALARM</span>
+                  </div>
+                </div>
+
+                <div className="p-4 flex flex-col gap-2.5">
+                  <div className="text-[10px] font-black text-yellow-800">Uçuş Bağlantısı Sıkışık (15 Dk Kalan Rota)</div>
+                  <div className="text-[9px] text-yellow-700 leading-normal">
+                    Bagajınız uçağın kalkışına kalan az süre nedeniyle VIP yönlendirici ile otonom hızlı hatta alınmıştır.
+                  </div>
+
+                  {/* Progress details */}
+                  <div className="rounded-xl p-3 flex items-start gap-2.5 bg-yellow-50 border border-yellow-200">
+                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-600 mt-1 animate-ping shrink-0" />
+                    <div>
+                      <div className="text-[9px] font-black text-yellow-900">Otonom Çekici Arabası Devrede</div>
+                      <div className="text-[8px] text-yellow-800 leading-normal mt-0.5">
+                        En kısa aprona yönlendirme rotası çizildi. VIP tünel transferi tahmini 4.5 dakika sürecektir.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Journey Section */}
           <div className="mx-3 mt-3 mb-1">
             <div className="text-[11px] font-black text-gray-800 tracking-wide">
@@ -350,7 +479,97 @@ export const PassengerApp: React.FC = () => {
               AI ANALİZ KARTI — Ana Yeni Özellik
           ══════════════════════════════════════════════ */}
           <AnimatePresence mode="wait">
-            {analysisPhase === 'scanning' && (
+            {showCompareModel && (
+              <motion.div key="compare_model" initial={{ opacity: 0, scale: 0.96, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 26 }} className="mx-3 mt-3">
+                <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-red-200" style={{ border: '1.5px solid #dc2626' }}>
+                  {/* Red/Black header */}
+                  <div className="px-4 py-3 flex items-center gap-2.5 bg-gradient-to-r from-red-600 to-red-800">
+                    <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+                      <AlertTriangle className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="text-white font-black text-[11px] uppercase tracking-wide">🚨 AI MEVCUT HASAR ÇAKIŞMASI</div>
+                      <div className="text-red-100 text-[8px] font-semibold">PRE-EXISTING DAMAGE — CLAIM REJECTED</div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 flex flex-col gap-3">
+                    {/* Side-by-side 3D comparison */}
+                    <div>
+                      <div className="text-[9px] font-black text-gray-700 mb-2 flex items-center gap-1.5">
+                        <Cpu className="w-3.5 h-3.5 text-red-600" />
+                        3D Mesh Hizalama Analizi (Mesh Alignment)
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div className="flex flex-col gap-1">
+                          <div className="rounded-xl overflow-hidden relative" style={{ height: 100, background: '#fffbeb', border: '1.5px solid #fef3c7' }}>
+                            <ThreeBaggage color={baggageDetails.color} hasPreflightDamage={true} hasPostflightDamage={false} showPreflightMarker={true} showPostflightMarker={false} preflightDamageLocation={baggageDetails.preflightDamageLocation} rotate={false} />
+                            <div className="absolute top-1 left-1 rounded-full text-[7px] font-black px-1.5 py-0.5 bg-amber-500 text-white">CHECK-IN</div>
+                          </div>
+                          <div className="text-center py-1 rounded-lg text-[8px] font-black" style={{ background: '#fffbeb', color: '#d97706' }}>
+                            DENT-04 (Sağ Alt Köşe)
+                          </div>
+                        </div>
+                        <div className="flex flex-col gap-1">
+                          <div className="rounded-xl overflow-hidden relative" style={{ height: 100, background: '#fff5f5', border: '1.5px solid #fee2e2' }}>
+                            <ThreeBaggage color={baggageDetails.color} hasPreflightDamage={true} hasPostflightDamage={false} showPreflightMarker={true} showPostflightMarker={false} preflightDamageLocation={baggageDetails.preflightDamageLocation} rotate={false} />
+                            <div className="absolute top-1 left-1 rounded-full text-[7px] font-black px-1.5 py-0.5 bg-red-600 text-white">VARIŞ</div>
+                          </div>
+                          <div className="text-center py-1 rounded-lg text-[8px] font-black" style={{ background: '#fff5f5', color: '#dc2626' }}>
+                            DENT-04 (Sağ Alt Köşe)
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Fraud Metrics */}
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { label: 'Geometri Eşleşmesi', value: '%99.4', color: '#dc2626' },
+                        { label: 'Hasar Değişimi', value: '%0.0 (Fark Yok)', color: '#16a34a' },
+                        { label: 'Check-in Kaydı', value: 'Mevcut (DENT-04)', color: '#d97706' },
+                        { label: 'Tazminat Kararı', value: 'REDDEDİLDİ', color: '#dc2626' },
+                      ].map(({ label, value, color }) => (
+                        <div key={label} className="rounded-xl px-3 py-2 bg-gray-50 border border-gray-100">
+                          <div className="text-[8px] text-gray-500 font-medium">{label}</div>
+                          <div className="text-[11px] font-black mt-0.5" style={{ color }}>{value}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Warning Box */}
+                    <div className="rounded-xl px-3 py-2.5 flex items-start gap-2 bg-red-50 border border-red-200">
+                      <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                      <div>
+                        <div className="text-[9px] font-black text-red-800">Yapay Zeka Hasar Doğrulaması</div>
+                        <div className="text-[8px] text-red-700 leading-normal mt-0.5">
+                          Tarafınızca bildirilen hasarın uçuştan önce check-in sırasında zaten var olduğu 3D mesh çakıştırması ile kanıtlanmıştır. Tazminat talebiniz reddedilmiştir.
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Miles & Smiles section for claimStatus */}
+                    <div className="rounded-2xl p-4 flex flex-col gap-3 bg-gray-50 border border-gray-100">
+                      <div className="text-[10px] font-black text-gray-800">Hasar Dosyası Durumu</div>
+                      {claimStatus === 'REJECTED' && (
+                        <div className="rounded-xl p-3 flex items-center gap-2 bg-red-100 border border-red-200">
+                          <X className="w-5 h-5 text-red-600 shrink-0" />
+                          <div>
+                            <div className="text-[9px] font-black text-red-800">Tazminat Reddedildi</div>
+                            <div className="text-[8px] text-red-700 font-mono">Blockchain Kayıt Kodu: REJ-994</div>
+                          </div>
+                        </div>
+                      )}
+                      <button onClick={() => rejectCompensation()} className="w-full py-2 rounded-xl text-[9px] font-bold text-gray-500 cursor-pointer bg-white border border-gray-200 hover:bg-gray-100">
+                        Kapat ve Temsilciye Yönlendir
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {analysisPhase === 'scanning' && !showCompareModel && (
               <motion.div key="scanning" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="mx-3 mt-3">
                 <div className="bg-white rounded-2xl border border-blue-100 shadow-sm p-4 flex flex-col gap-3">
                   <div className="flex items-center gap-2">
@@ -382,7 +601,7 @@ export const PassengerApp: React.FC = () => {
               </motion.div>
             )}
 
-            {analysisPhase === 'result_ok' && (
+            {analysisPhase === 'result_ok' && !showCompareModel && (
               <motion.div key="result_ok" initial={{ opacity: 0, scale: 0.96, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 26 }} className="mx-3 mt-3">
                 <div className="bg-white rounded-2xl overflow-hidden shadow-sm" style={{ border: '0.5px solid rgba(22,163,74,0.2)' }}>
                   {/* Green header */}
@@ -433,7 +652,7 @@ export const PassengerApp: React.FC = () => {
               </motion.div>
             )}
 
-            {analysisPhase === 'result_damaged' && (
+            {analysisPhase === 'result_damaged' && !showCompareModel && (
               <motion.div key="result_damaged" initial={{ opacity: 0, scale: 0.96, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 26 }} className="mx-3 mt-3">
                 <div className="bg-white rounded-2xl overflow-hidden shadow-sm" style={{ border: '0.5px solid rgba(220,38,38,0.2)' }}>
                   {/* Red header */}
@@ -592,16 +811,52 @@ export const PassengerApp: React.FC = () => {
             )}
           </AnimatePresence>
 
-          {/* Stuck Alert */}
+          {/* Stuck / Drone Intervention Panel */}
           <AnimatePresence>
             {isBaggageStuck && (
-              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mx-3 mt-2 overflow-hidden">
-                <div className="bg-amber-50 border border-amber-300 rounded-xl p-3 flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                className="mx-3 mt-2 overflow-hidden rounded-2xl border-2 border-red-600 bg-white shadow-md"
+              >
+                {/* Warning Header */}
+                <div className="px-4 py-3 flex items-center gap-2.5 bg-gradient-to-r from-red-600 to-red-800">
+                  <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+                    <AlertCircle className="w-5 h-5 text-white animate-bounce" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-white font-black text-[11px] tracking-wide">🚨 BANT SIKIŞMA DETEKTÖRÜ</div>
+                    <div className="text-red-100 text-[8px] font-semibold">CONVEYOR OBSTRUCTION DETECTED</div>
+                  </div>
                   <div>
-                    <div className="text-[10px] font-black text-amber-800">Kargo Aktarımında Duraklama</div>
-                    <div className="text-[9px] text-amber-700 mt-0.5 leading-normal">
-                      Bagajınız {stuckConveyorSector} sektöründe geçici olarak takılmıştır. Otonom temizlik robotu müdahale etmektedir.
+                    <div className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
+                  </div>
+                </div>
+
+                <div className="p-4 flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-[8px] text-gray-400 font-bold">ENGEL TESPİT EDİLEN ALAN</div>
+                      <div className="text-[11px] font-black text-gray-800 mt-0.5">{stuckConveyorSector || 'Tünel Sektör 4B'}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-[8px] text-gray-400 font-bold">MÜDAHALE DURUMU</div>
+                      <div className="text-[9px] font-black text-red-600 mt-0.5">DRONE MÜDAHALESİ AKTİF</div>
+                    </div>
+                  </div>
+
+                  {/* Animated spinner + drone detail */}
+                  <div className="rounded-xl p-3 flex items-center gap-3 bg-red-50 border border-red-200">
+                    <div className="shrink-0 relative w-6 h-6 flex items-center justify-center">
+                      <div className="absolute inset-0 rounded-full border-2 border-red-500 border-t-transparent animate-spin" />
+                      <Cpu className="w-3.5 h-3.5 text-red-600 animate-pulse" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="text-[9px] font-black text-red-900">Otonom Drone Müdahalesi Devam Ediyor</div>
+                      <div className="text-[8px] text-red-800 leading-normal mt-0.5">
+                        Sıkışıklığı gidermek için mekanik itici drone tünele sevk edildi. İşlem sürüyor...
+                      </div>
                     </div>
                   </div>
                 </div>

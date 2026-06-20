@@ -1,9 +1,6 @@
-import { useState } from 'react';
 import { ControlPanel } from './components/ControlPanel';
 import { PassengerApp } from './components/PassengerApp';
 import { WorkerDashboard } from './components/WorkerDashboard';
-import { PitchDeck } from './components/PitchDeck';
-import { Presentation } from 'lucide-react';
 
 function App() {
   return (
