@@ -1,4 +1,4 @@
-<![CDATA[<div align="center">
+<div align="center">
 
 # 🧳 BagLedger — BagTrack AI
 
@@ -426,4 +426,4 @@ React · TypeScript · Three.js (R3F) · Zustand · Tailwind CSS v4 · Framer Mo
 ⭐ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
 
 </div>
-]]>
+
