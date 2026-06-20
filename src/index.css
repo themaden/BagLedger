@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   CUPERTINO CORE — Design System Tokens
+   ============================================================ */
+@theme {
+  /* Primary — THY Red */
+  --color-primary:            #b5000b;
+  --color-on-primary:         #ffffff;
+  --color-primary-container:  #e30613;
+  --color-on-primary-container: #fff5f3;
+  --color-inverse-primary:    #ffb4aa;
+
+  /* Secondary — iOS Blue */
+  --color-secondary:          #0058bc;
+  --color-on-secondary:       #ffffff;
+  --color-secondary-container: #007aff;
+  --color-on-secondary-container: #fefcff;
+
+  /* Tertiary — Success Green */
+  --color-tertiary:           #006722;
+  --color-on-tertiary:        #ffffff;
+  --color-tertiary-container: #28a745;
+  --color-on-tertiary-container: #e0ffdb;
+
+  /* Error */
+  --color-error:              #ba1a1a;
+  --color-on-error:           #ffffff;
+  --color-error-container:    #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Surfaces */
+  --color-surface:            #f9f9fe;
+  --color-surface-dim:        #d9dade;
+  --color-surface-bright:     #f9f9fe;
+  --color-surface-lowest:     #ffffff;
+  --color-surface-low:        #f3f3f8;
+  --color-surface-container:  #ededf2;
+  --color-surface-high:       #e8e8ed;
+  --color-surface-highest:    #e2e2e7;
+  --color-on-surface:         #1a1c1f;
+  --color-on-surface-variant: #5e3f3b;
+  --color-inverse-surface:    #2e3034;
+  --color-inverse-on-surface: #f0f0f5;
+
+  /* Outlines */
+  --color-outline:            #936e69;
+  --color-outline-variant:    #e9bcb6;
+
+  /* Background */
+  --color-background:         #f2f2f7;
+  --color-on-background:      #1a1c1f;
+
+  /* Legacy aliases — kept for backward compat */
+  --color-thy-red:            #e30613;
+  --color-thy-red-hover:      #b5000b;
+  --color-thy-blue:           #0058bc;
+  --color-thy-dark-blue:      #f2f2f7;
+  --color-thy-card-bg:        rgba(255,255,255,0.9);
+  --color-thy-border:         rgba(0,0,0,0.06);
+  --color-thy-neon-green:     #28a745;
+  --color-thy-neon-yellow:    #f59e0b;
+}
+
+/* ============================================================
+   Custom Scrollbar — minimal iOS style
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.12);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.22); }
+
+/* ============================================================
+   Base
+   ============================================================ */
+body {
+  background-color: #f2f2f7;
+  color: #1a1c1f;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   iOS Card — Level 1 elevation
+   ============================================================ */
+.ios-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 0.5px solid rgba(0,0,0,0.05);
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s ease;
+}
+.ios-card:hover {
+  box-shadow: 0px 4px 16px rgba(0,0,0,0.08);
+}
+
+/* ============================================================
+   iOS Buttons
+   ============================================================ */
+.ios-btn-primary {
+  background: linear-gradient(180deg, #e30613 0%, #b5000b 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  box-shadow: 0px 2px 8px rgba(227,6,19,0.25);
+}
+.ios-btn-primary:hover {
+  background: linear-gradient(180deg, #f0071a 0%, #c7000e 100%);
+  box-shadow: 0px 4px 12px rgba(227,6,19,0.35);
+  transform: translateY(-1px);
+}
+.ios-btn-primary:active { transform: translateY(0); }
+
+.ios-btn-secondary {
+  background: rgba(0,122,255,0.10);
+  color: #007aff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.ios-btn-secondary:hover {
+  background: rgba(0,122,255,0.18);
+}
+
+.ios-btn-ghost {
+  background: rgba(0,0,0,0.04);
+  color: #1a1c1f;
+  border: 0.5px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+.ios-btn-ghost:hover {
+  background: rgba(0,0,0,0.08);
+}
+
+/* ============================================================
+   iOS Badges
+   ============================================================ */
+.ios-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.ios-badge-red {
+  background: rgba(227,6,19,0.1);
+  color: #e30613;
+}
+.ios-badge-blue {
+  background: rgba(0,122,255,0.1);
+  color: #007aff;
+}
+.ios-badge-green {
+  background: rgba(40,167,69,0.12);
+  color: #28a745;
+}
+.ios-badge-amber {
+  background: rgba(245,158,11,0.12);
+  color: #d97706;
+}
+.ios-badge-gray {
+  background: rgba(142,142,147,0.14);
+  color: #6c6c70;
+}
+
+/* ============================================================
+   Glass panel — Navigation Bar / Tab Bar
+   ============================================================ */
+.glass-panel {
+  background: rgba(255,255,255,0.80);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 0.5px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  transition: box-shadow 0.2s ease;
+}
+.glass-panel-heavy {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  border: 0.5px solid rgba(0,0,0,0.1);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+}
+
+/* ============================================================
+   iOS Smartphone Mockup
+   ============================================================ */
+.phone-bezel {
+  background: #1c1c1e;
+  border: 8px solid #2c2c2e;
+  border-radius: 44px;
+  box-shadow:
+    0 30px 80px -10px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 0 20px rgba(0,0,0,0.8);
+}
+.dynamic-island {
+  width: 110px;
+  height: 28px;
+  background: #000;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* ============================================================
+   Card Glow Variants
+   ============================================================ */
+.card-glow-cyan:hover {
+  box-shadow: 0 4px 20px rgba(0,122,255,0.10);
+  border-color: rgba(0,122,255,0.15) !important;
+}
+.card-glow-red:hover {
+  box-shadow: 0 4px 20px rgba(227,6,19,0.10);
+  border-color: rgba(227,6,19,0.15) !important;
+}
+.card-glow-purple:hover {
+  box-shadow: 0 4px 20px rgba(88,86,214,0.12);
+  border-color: rgba(88,86,214,0.15) !important;
+}
+.card-glow-emerald:hover {
+  box-shadow: 0 4px 20px rgba(40,167,69,0.10);
+  border-color: rgba(40,167,69,0.15) !important;
+}
+
+/* ============================================================
+   Text Gradients
+   ============================================================ */
+.thy-gradient-text {
+  background: linear-gradient(135deg, #1a1c1f 0%, #5e3f3b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.thy-gradient-red-text {
+  background: linear-gradient(135deg, #e30613 0%, #b5000b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   Premium button (legacy compat)
+   ============================================================ */
+.premium-btn {
+  background: linear-gradient(135deg, rgba(227,6,19,0.12) 0%, rgba(227,6,19,0.04) 100%);
+  border: 0.5px solid rgba(227,6,19,0.25);
+  box-shadow: 0 2px 8px rgba(227,6,19,0.06);
+  transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+.premium-btn:hover {
+  background: linear-gradient(135deg, rgba(227,6,19,0.22) 0%, rgba(227,6,19,0.08) 100%);
+  border-color: rgba(227,6,19,0.45);
+  box-shadow: 0 4px 14px rgba(227,6,19,0.14);
+  transform: translateY(-1px);
+}
+.premium-btn:active { transform: translateY(0); }
+
+/* ============================================================
+   Pulsing status indicators
+   ============================================================ */
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227,6,19,0.15); }
+  50%       { box-shadow: 0 0 0 6px rgba(227,6,19,0); }
+}
+.glow-red { animation: pulse-red 2s infinite ease-in-out; }
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(40,167,69,0.2); }
+  50%       { box-shadow: 0 0 0 6px rgba(40,167,69,0); }
+}
+.glow-green { animation: pulse-green 2s infinite ease-in-out; }
+
+@keyframes pulse-cyan {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,122,255,0.15); }
+  50%       { box-shadow: 0 0 0 6px rgba(0,122,255,0); }
+}
+.glow-cyan { animation: pulse-cyan 2s infinite ease-in-out; }
+
+/* ============================================================
+   Scanline animation (webcam overlay)
+   ============================================================ */
+.scanline {
+  background: linear-gradient(
+    to bottom,
+    rgba(0,122,255,0) 0%,
+    rgba(0,122,255,0.12) 50%,
+    rgba(0,122,255,0) 100%
+  );
+  animation: scan 3s linear infinite;
+}
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(100%); }
+}
+
+/* ============================================================
+   Subtle dot grid (dashboard background texture)
+   ============================================================ */
+.hologram-grid {
+  background-image:
+    radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0),
+    radial-gradient(rgba(0,0,0,0.02) 1.5px, transparent 0);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* ============================================================
+   iOS Section Header (grouped list style)
+   ============================================================ */
+.ios-section-header {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8e8e93;
+  text-transform: uppercase;
+  letter-spacing: 0.06px;
+  padding: 0 4px 6px;
+}
+
+/* ============================================================
+   Divider
+   ============================================================ */
+.ios-divider {
+  height: 0.5px;
+  background: rgba(0,0,0,0.08);
+}
