@@ -212,7 +212,7 @@ export const PitchDeck: React.FC = () => {
             </p>
             <ul className="list-none p-0 m-0 flex flex-col gap-2">
               {activeSlide.bullets.map((bullet, idx) => (
-                <li key={idx} className="text-[10px] text-[#1a1c1f] leading-relaxed flex items-start gap-2">
+                <li key={idx} className="text-[10px] text-[#eceff4] leading-relaxed flex items-start gap-2">
                   <span
                     className="w-4 h-4 rounded-full flex items-center justify-center text-[7px] font-black shrink-0 mt-0.5 text-white"
                     style={{ background: '#e30613', minWidth: '16px' }}

@@ -87,7 +87,7 @@ export const ControlPanel: React.FC = () => {
             BLG
           </div>
           <div>
-            <h1 className="text-lg font-black tracking-tight text-[#1a1c1f] m-0 flex items-center gap-2">
+            <h1 className="text-lg font-black tracking-tight text-[#e8eaed] m-0 flex items-center gap-2">
               <span className="thy-gradient-red-text">BagTrack AI</span>
               <span
                 className="text-[9px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
@@ -118,8 +118,8 @@ export const ControlPanel: React.FC = () => {
                 onClick={() => triggerScenario(scen.id)}
                 className="flex-1 min-w-[128px] lg:flex-none flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-left transition-all duration-200 cursor-pointer active:scale-[0.97]"
                 style={{
-                  background: isActive ? scen.accentBg : 'rgba(0,0,0,0.03)',
-                  border: `0.5px solid ${isActive ? scen.accentBorder : 'rgba(0,0,0,0.08)'}`,
+                  background: isActive ? scen.accentBg : 'rgba(255,255,255,0.04)',
+                  border: `0.5px solid ${isActive ? scen.accentBorder : 'rgba(255,255,255,0.08)'}`,
                   boxShadow: isActive ? `0 2px 10px ${scen.accentBg}` : 'none',
                   transform: isActive ? 'scale(1.02)' : 'scale(1)',
                 }}
@@ -127,7 +127,7 @@ export const ControlPanel: React.FC = () => {
                 <div
                   className="p-1.5 rounded-lg shrink-0"
                   style={{
-                    background: isActive ? scen.accentBg : 'rgba(0,0,0,0.05)',
+                    background: isActive ? scen.accentBg : 'rgba(255,255,255,0.06)',
                     color: isActive ? scen.accentColor : '#8e8e93',
                   }}
                 >
@@ -136,7 +136,7 @@ export const ControlPanel: React.FC = () => {
                 <div>
                   <div
                     className="text-[11px] font-bold whitespace-nowrap"
-                    style={{ color: isActive ? scen.accentColor : '#1a1c1f' }}
+                    style={{ color: isActive ? scen.accentColor : '#e8eaed' }}
                   >
                     {scen.title}
                   </div>
@@ -155,7 +155,7 @@ export const ControlPanel: React.FC = () => {
             title="Simülasyonu Sıfırla"
           >
             <RefreshCw className="w-3.5 h-3.5 text-[#8e8e93]" />
-            <span className="text-[11px] font-bold text-[#1a1c1f]">Sıfırla</span>
+            <span className="text-[11px] font-bold text-[#e8eaed]">Sıfırla</span>
           </button>
         </div>
       </div>
